@@ -13,9 +13,9 @@ import ApplicationCard, { STATUS_COLORS } from "../components/ApplicationCard";
 import { useApplications } from "../context/ApplicationContext";
 import { STATUSES } from "../schemas/applicationSchema";
 
-const FILTERS = ["All", ...STATUSES] as const;
+type Filter = "All" | "Applied" | "Interview" | "Offer" | "Rejected";
 
-type Filter = (typeof FILTERS)[number];
+const FILTERS: Filter[] = ["All", ...STATUSES];
 
 const HomeScreen = () => {
   const router = useRouter();
