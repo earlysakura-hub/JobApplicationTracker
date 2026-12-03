@@ -1,9 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
-import type { Control } from "react-hook-form";
 import { Controller, useForm } from "react-hook-form";
-import type { TextInputProps } from "react-native";
 import {
     ActivityIndicator,
     Alert,
@@ -35,39 +33,6 @@ const EMPTY_VALUES: ApplicationValues = {
   offerAmount: "",
   contactEmail: "",
   notes: "",
-};
-
-type ControlledInputProps = TextInputProps & {
-  control: Control<ApplicationValues>;
-  name: Exclude<keyof ApplicationValues, "status">;
-  label: string;
-  required?: boolean;
-};
-
-const ControlledInput = ({
-  control,
-  name,
-  label,
-  required,
-  ...props
-}: ControlledInputProps) => {
-  return (
-    <Controller
-      control={control}
-      name={name}
-      render={({ field, fieldState }) => (
-        <FormInput
-          {...props}
-          label={label}
-          required={required}
-          value={field.value}
-          onChangeText={field.onChange}
-          onBlur={field.onBlur}
-          error={fieldState.error?.message}
-        />
-      )}
-    />
-  );
 };
 
 const ApplicationForm = ({ application }: { application?: Application }) => {
@@ -178,37 +143,69 @@ const ApplicationForm = ({ application }: { application?: Application }) => {
 
         <Text style={styles.sectionTitle}>Application Details</Text>
 
-        <ControlledInput
+        <Controller
           control={control}
           name="company"
-          label="Company Name"
-          placeholder="Enter company name"
-          required
+          render={({ field: { value, onChange, onBlur } }) => (
+            <FormInput
+              label="Company Name"
+              placeholder="Enter company name"
+              required
+              value={value}
+              onChangeText={onChange}
+              onBlur={onBlur}
+              error={errors.company?.message}
+            />
+          )}
         />
 
-        <ControlledInput
+        <Controller
           control={control}
           name="jobTitle"
-          label="Job Title"
-          placeholder="Enter job title"
-          required
+          render={({ field: { value, onChange, onBlur } }) => (
+            <FormInput
+              label="Job Title"
+              placeholder="Enter job title"
+              required
+              value={value}
+              onChangeText={onChange}
+              onBlur={onBlur}
+              error={errors.jobTitle?.message}
+            />
+          )}
         />
 
-        <ControlledInput
+        <Controller
           control={control}
           name="location"
-          label="Location"
-          placeholder="Calgary or Remote"
-          required
+          render={({ field: { value, onChange, onBlur } }) => (
+            <FormInput
+              label="Location"
+              placeholder="Calgary or Remote"
+              required
+              value={value}
+              onChangeText={onChange}
+              onBlur={onBlur}
+              error={errors.location?.message}
+            />
+          )}
         />
 
-        <ControlledInput
+        <Controller
           control={control}
           name="dateApplied"
-          label="Date Applied"
-          placeholder="YYYY-MM-DD"
-          autoCapitalize="none"
-          required
+          render={({ field: { value, onChange, onBlur } }) => (
+            <FormInput
+              label="Date Applied"
+              placeholder="YYYY-MM-DD"
+              autoCapitalize="none"
+              required
+              value={value}
+              onChangeText={onChange}
+              onBlur={onBlur}
+              error={errors.dateApplied?.message}
+            />
+          )}
         />
 
         <View style={styles.statusContainer}>
@@ -260,13 +257,21 @@ const ApplicationForm = ({ application }: { application?: Application }) => {
         </View>
 
         {status === "Interview" && (
-          <ControlledInput
+          <Controller
             control={control}
             name="interviewDate"
-            label="Interview Date"
-            placeholder="YYYY-MM-DD"
-            autoCapitalize="none"
-            required
+            render={({ field: { value, onChange, onBlur } }) => (
+              <FormInput
+                label="Interview Date"
+                placeholder="YYYY-MM-DD"
+                autoCapitalize="none"
+                required
+                value={value}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                error={errors.interviewDate?.message}
+              />
+            )}
           />
         )}
 
@@ -288,13 +293,21 @@ const ApplicationForm = ({ application }: { application?: Application }) => {
         )}
 
         {status === "Offer" && (
-          <ControlledInput
+          <Controller
             control={control}
             name="offerAmount"
-            label="Offer Amount"
-            placeholder="65000"
-            keyboardType="number-pad"
-            required
+            render={({ field: { value, onChange, onBlur } }) => (
+              <FormInput
+                label="Offer Amount"
+                placeholder="65000"
+                keyboardType="number-pad"
+                required
+                value={value}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                error={errors.offerAmount?.message}
+              />
+            )}
           />
         )}
 
@@ -323,40 +336,72 @@ const ApplicationForm = ({ application }: { application?: Application }) => {
 
         <Text style={styles.sectionTitle}>Salary Information</Text>
 
-        <ControlledInput
+        <Controller
           control={control}
           name="salaryMin"
-          label="Minimum Salary"
-          placeholder="50000"
-          keyboardType="number-pad"
+          render={({ field: { value, onChange, onBlur } }) => (
+            <FormInput
+              label="Minimum Salary"
+              placeholder="50000"
+              keyboardType="number-pad"
+              value={value}
+              onChangeText={onChange}
+              onBlur={onBlur}
+              error={errors.salaryMin?.message}
+            />
+          )}
         />
 
-        <ControlledInput
+        <Controller
           control={control}
           name="salaryMax"
-          label="Maximum Salary"
-          placeholder="80000"
-          keyboardType="number-pad"
+          render={({ field: { value, onChange, onBlur } }) => (
+            <FormInput
+              label="Maximum Salary"
+              placeholder="80000"
+              keyboardType="number-pad"
+              value={value}
+              onChangeText={onChange}
+              onBlur={onBlur}
+              error={errors.salaryMax?.message}
+            />
+          )}
         />
 
         <Text style={styles.sectionTitle}>Additional Information</Text>
 
-        <ControlledInput
+        <Controller
           control={control}
           name="contactEmail"
-          label="Contact Email"
-          placeholder="name@example.com"
-          keyboardType="email-address"
-          autoCapitalize="none"
-          autoCorrect={false}
+          render={({ field: { value, onChange, onBlur } }) => (
+            <FormInput
+              label="Contact Email"
+              placeholder="name@example.com"
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              value={value}
+              onChangeText={onChange}
+              onBlur={onBlur}
+              error={errors.contactEmail?.message}
+            />
+          )}
         />
 
-        <ControlledInput
+        <Controller
           control={control}
           name="notes"
-          label="Notes"
-          placeholder="Enter additional notes"
-          multiline
+          render={({ field: { value, onChange, onBlur } }) => (
+            <FormInput
+              label="Notes"
+              placeholder="Enter additional notes"
+              multiline
+              value={value}
+              onChangeText={onChange}
+              onBlur={onBlur}
+              error={errors.notes?.message}
+            />
+          )}
         />
 
         <Text style={styles.characterCount}>
