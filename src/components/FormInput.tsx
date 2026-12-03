@@ -1,13 +1,32 @@
-import type { TextInputProps } from "react-native";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 
-type FormInputProps = TextInputProps & {
+type FormInputProps = {
   label: string;
+  value: string;
+  onChangeText: (text: string) => void;
+  onBlur: () => void;
   error?: string;
   required?: boolean;
+  placeholder?: string;
+  keyboardType?: "default" | "number-pad" | "email-address";
+  autoCapitalize?: "none" | "sentences" | "words" | "characters";
+  autoCorrect?: boolean;
+  multiline?: boolean;
 };
 
-const FormInput = ({ label, error, required, ...props }: FormInputProps) => {
+const FormInput = ({
+  label,
+  value,
+  onChangeText,
+  onBlur,
+  error,
+  required,
+  placeholder,
+  keyboardType,
+  autoCapitalize,
+  autoCorrect,
+  multiline,
+}: FormInputProps) => {
   return (
     <View style={styles.container}>
       <Text style={styles.label}>
@@ -17,10 +36,17 @@ const FormInput = ({ label, error, required, ...props }: FormInputProps) => {
 
       <TextInput
         placeholderTextColor="#94A3B8"
-        {...props}
+        value={value}
+        onChangeText={onChangeText}
+        onBlur={onBlur}
+        placeholder={placeholder}
+        keyboardType={keyboardType}
+        autoCapitalize={autoCapitalize}
+        autoCorrect={autoCorrect}
+        multiline={multiline}
         style={[
           styles.input,
-          props.multiline && styles.multiline,
+          multiline && styles.multiline,
           error && styles.inputError,
         ]}
       />
